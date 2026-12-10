@@ -2,7 +2,8 @@
 # Called after the complete Lean build in the monthly workflow.
 set -euo pipefail
 
-tag="finlex-$SNAPSHOT"
+archive_id=$(python3 -c 'import json; print(json.load(open("corpus/archive.json"))["archive_sha256"][:12])')
+tag="finlex-$SNAPSHOT-$archive_id"
 if ! git diff --quiet HEAD -- corpus/archive.json; then
   python3 tools/package_xml.py "$RUNNER_TEMP/finlex.zip" "$RUNNER_TEMP/finlex-finnish-$SNAPSHOT.zip"
   python3 tools/site_data.py "$SNAPSHOT" "$tag"
@@ -24,7 +25,7 @@ fi
 
 # Recover publication if a previous run pushed main before publishing the draft.
 if gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null | grep -qx true; then
-  gh release edit "$tag" --target main --draft=false --latest
+  gh release edit "$tag" --target "$(git rev-parse HEAD)" --draft=false --latest
 fi
 # A push with GITHUB_TOKEN does not start a branch-based Pages build by itself.
 gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

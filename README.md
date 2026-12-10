@@ -21,6 +21,8 @@ The 355 rows are candidates for review. Several occurrences can refer to the sam
 
 [Missing rows](results/missing.csv) · [Every tagged reference with source location and proof index](results/references.csv.gz) · [All works, titles, versions, force flags and XML digests](results/works.csv.gz) · [Machine-readable totals](results/summary.json)
 
+The [Finnish review of all 117 flagged occurrences in sources marked in force](https://docceri.github.io/finnishlawlean/tarkistus-2026-12-09.html) includes a row-level verdict, evidence and links to Finlex. It concerns the 9 December 2026 snapshot.
+
 ## Coverage
 
 Finlex lists the download as *Updated legislation*. It covers acts, decrees and other works in its consolidated collection. We selected the greatest numeric Finnish expression identifier for each work, using the unnumbered Finnish expression when it was the only one available. The archive had 66,502 Finnish expressions and 66,498 Swedish expressions. All 56,569 works had at least one Finnish expression. Of these, 38,891 selected records carry Finlex’s in-force flag.
