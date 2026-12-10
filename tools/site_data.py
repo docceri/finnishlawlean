@@ -24,3 +24,27 @@ save("years.json", sorted(years, reverse=True))
 with open("results/missing.csv") as f:
     save("missing.json", [[r["source"].split("/")[-2:], r["source_eId"], r["href"], r["source_in_force"]] for r in csv.DictReader(f)])
 save("summary.json", json.loads(Path("results/summary.json").read_text()))
+
+# Keep the date, release link and visible counts in step with the browse data.
+from datetime import date
+from string import Template
+import sys
+
+snapshot_file = root / "snapshot.json"
+if len(sys.argv) == 3:
+    snapshot = dict(date=sys.argv[1], tag=sys.argv[2])
+    save("snapshot.json", snapshot)
+else:
+    snapshot = json.loads(snapshot_file.read_text())
+stamp = date.fromisoformat(snapshot["date"])
+summary = json.loads((root / "summary.json").read_text())
+numbers = dict(works=summary["works"], references=summary["references"],
+               with_body=summary["works"] - summary["body_unavailable"],
+               body_unavailable=summary["body_unavailable"],
+               active_missing=summary["sources_marked_in_force"].get("missing", 0))
+for status in ("resolved", "missing", "ambiguous", "unavailable", "outside"):
+    numbers[status] = summary["statuses"].get(status, 0)
+formatted = {key: f"{value:,}".replace(",", " ") for key, value in numbers.items()}
+html = Template(Path("tools/index.fi.html").read_text()).substitute(
+    formatted, date=f"{stamp.day}.{stamp.month}.{stamp.year}", tag=snapshot["tag"])
+Path("docs/index.html").write_text(html)

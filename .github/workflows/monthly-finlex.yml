@@ -1,0 +1,46 @@
+name: Finlexin kuukausipäivitys
+on:
+  schedule:
+    - cron: '17 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: finlex-monthly
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Lataa Finlexin ajantasainen lainsäädäntö
+        run: |
+          curl --fail --location --retry 4 --retry-all-errors --remote-time \
+            https://www.finlex.fi/files/open-data/archives/statute-consolidated.zip \
+            -o "$RUNNER_TEMP/finlex.zip"
+          echo "SNAPSHOT=$(date -u -r "$RUNNER_TEMP/finlex.zip" +%F)" >> "$GITHUB_ENV"
+          python3 tools/extract_corpus.py "$RUNNER_TEMP/finlex.zip"
+          python3 tools/check_national.py
+      - name: Asenna projektin Lean-versio
+        run: |
+          version=$(sed -n 's|^leanprover/lean4:v||p' lean-toolchain)
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Tarkista kaikki todistukset
+        run: |
+          for path in FinnishLaw/Generated/Batch*.lean; do
+            name=$(basename "$path" .lean)
+            lake build "FinnishLaw.Generated.$name"
+          done
+          lake build
+      - name: Julkaise tarkistettu aineisto ja sivusto
+        run: bash tools/publish_monthly.sh

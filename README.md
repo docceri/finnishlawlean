@@ -61,3 +61,7 @@ To audit the XML import independently, download the **finlex-finnish-2026-12-09.
 ## Data attribution
 
 Source material from [Finlex open data](https://www.finlex.fi/en/open-data/download-materials), a service of Finland’s Ministry of Justice and Legal Register Centre, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The release repackages the selected Finnish XML. The catalogue, reference ledger, normalized identifiers, proofs and website are transformations. See the [Finlex data terms](https://www.finlex.fi/en/faq). Consult [Finlex](https://www.finlex.fi/fi/lainsaadanto) for official source publications.
+
+## Monthly refresh
+
+GitHub Actions downloads the Finnish consolidated collection on the first of each month at 04:17 UTC. It regenerates the data, builds every Lean proof and publishes changed snapshots to GitHub Releases and the Finnish Pages site. The figures and manual audit for 9 December 2026 above describe that dated snapshot. [Refresh runs](https://github.com/docceri/finnishlawlean/actions/workflows/monthly-finlex.yml) · [Latest release](https://github.com/docceri/finnishlawlean/releases/latest)
