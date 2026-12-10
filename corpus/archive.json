@@ -1,0 +1,12 @@
+{
+  "archive_bytes": 4449047102,
+  "archive_sha256": "4e399e6e52053d31f165ff031367815fb45fc0a8195230f07747ab5f686a3280",
+  "expressions": {
+    "fin": 66502,
+    "swe": 66498
+  },
+  "finnish_works": 56569,
+  "source": "https://www.finlex.fi/files/open-data/archives/statute-consolidated.zip",
+  "without_finnish": [],
+  "works": 56569
+}

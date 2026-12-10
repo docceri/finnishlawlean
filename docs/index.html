@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finnish Law in Lean · Finlex reference index</title>
+<meta name="description" content="Explore Finland’s consolidated legislation and an independently reproducible Lean 4 check of its tagged cross-references.">
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body>
+<header><div class="wrap top"><a class="brand" href="./">§ &nbsp; Finnish Law in Lean</a><nav aria-label="Main"><a href="#catalogue">Act catalogue</a><a href="#findings">Findings</a><a href="https://github.com/docceri/finnishlawlean">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<section class="intro"><p class="date">Finlex archive · 9 December 2026</p><h1>Where Finnish law<br>points.</h1><p class="lead">Explore Finland’s consolidated legislation and see which tagged references lead to an identifiable provision in the Finnish-language archive.</p></section>
+<section class="stats" aria-label="Snapshot totals"><div><strong>56,569</strong><span>catalogued works</span></div><div><strong>93,175</strong><span>tagged references</span></div><div><strong>355</strong><span>missing-target occurrences</span></div></section>
+<section id="catalogue"><h2>Act catalogue</h2><p>Select the act’s year of issue and search by its number or Finnish title. Open a record to read the legislation on Finlex.</p>
+<div class="filters"><label>Year<select id="year"></select></label><label>Number or title<input id="search" type="search" placeholder="e.g. 434 or hallintolaki"></label></div>
+<p class="count" id="actCount" role="status">Loading catalogue…</p><div class="scroll"><table><thead><tr><th>Act</th><th>Finnish title</th><th>Finlex body</th><th>References</th></tr></thead><tbody id="acts"></tbody></table></div><button id="moreActs" hidden>Show more acts</button>
+</section>
+<section id="findings"><h2>Reference findings</h2><p>Lean checked the published classification for each occurrence against the encoded target data. Of the 355 unmatched occurrences, 117 come from works Finlex marks in force. Repeated links to the same target count separately.</p>
+<dl class="breakdown"><div><dt>Resolved</dt><dd>59,574</dd></div><div><dt>Missing target</dt><dd>355</dd></div><div><dt>Ambiguous target</dt><dd>139</dd></div><div><dt>Target body unavailable</dt><dd>28</dd></div><div><dt>Outside collection</dt><dd>33,079</dd></div></dl>
+<h3>Inspect missing targets</h3><div class="filters"><label>Source or target<input type="search" id="find" placeholder="e.g. 621/1999 or sec_34"></label><label>Source status<select id="force"><option value="">All source works</option><option value="true">Marked in force</option><option value="false">Marked out of force</option></select></label></div>
+<p id="findingCount" class="count" role="status">Loading findings…</p><div class="scroll"><table><thead><tr><th>Source act</th><th>Source identifier</th><th>Cited target</th></tr></thead><tbody id="missing"></tbody></table></div><button id="moreMissing" hidden>Show more findings</button></section>
+<section id="method"><h2>What the check establishes</h2><p>The index includes one Finnish XML record for every work in the consolidated archive. Finlex supplied body content for 9,006 records. The remaining 47,563 can establish that a document exists, but cannot settle a reference to a specific provision.</p><p>The checker uses the target act, section identifiers, amendment suffixes and abbreviated paths. A missing target means the identifier could not be matched in this snapshot. Establishing what law applied on a particular date requires a separate legal and historical review. Plain-text citations, separate Finlex collections and Swedish texts are outside this check.</p>
+<p><a href="https://github.com/docceri/finnishlawlean#reproduce">Reproduce the check ↗</a> &nbsp; <a href="https://github.com/docceri/finnishlawlean/releases/tag/2026-12-09">Download the XML and results ↗</a></p></section>
+</main><footer><div class="wrap"><strong>Sources &amp; credits</strong><p>Inspired by Ruben de Groot <a href="https://github.com/degrootruben">@degrootruben</a> and his <a href="https://github.com/degrootruben/lean-dutch-law">lean-dutch-law</a> project. Finnish legislation data from <a href="https://www.finlex.fi/en/open-data">Finlex</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This independent research project extracted and classified the links.</p></div></footer>
+</body></html>

@@ -1,0 +1,6 @@
+name = "finnish_law"
+version = "0.1.0"
+defaultTargets = ["FinnishLaw"]
+
+[[lean_lib]]
+name = "FinnishLaw"
