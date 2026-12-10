@@ -25,23 +25,23 @@ function row(values) {
 }
 function show(list, limit, tbody, count, button, render) {
   el(tbody).replaceChildren(...list.slice(0, limit).map(render));
-  el(count).textContent = "Showing " + Math.min(limit, list.length) + " of " + list.length + " matches";
+  el(count).textContent = "Näytetään " + Math.min(limit, list.length) + " / " + list.length;
   el(button).hidden = list.length <= limit;
 }
 function drawActs() {
   const year = el("year").value, term = el("search").value.trim().toLocaleLowerCase("fi");
   const filtered = acts.filter(([n,t]) => (n + "/" + year + " " + t).toLocaleLowerCase("fi").includes(term));
   show(filtered, actLimit, "acts", "actCount", "moreActs", ([n,t,,absent,refs]) =>
-    row([actLink([year,n]), t, absent ? "Unavailable" : "Supplied", String(refs)]));
+    row([actLink([year,n]), t, absent ? "Puuttuu" : "Saatavilla", String(refs)]));
 }
 async function loadYear() {
   const year = el("year").value;
   acts = []; actLimit = pageSize;
-  el("acts").replaceChildren(); el("moreActs").hidden = true; el("actCount").textContent = "Loading catalogue…";
+  el("acts").replaceChildren(); el("moreActs").hidden = true; el("actCount").textContent = "Ladataan säädöksiä…";
   try {
     const data = await read(year);
     if (el("year").value === year) { acts = data; drawActs(); }
-  } catch { if (el("year").value === year) el("actCount").textContent = "The catalogue could not load. Reload the page to retry."; }
+  } catch { if (el("year").value === year) el("actCount").textContent = "Säädösten lataaminen epäonnistui. Päivitä sivu."; }
 }
 function targetInfo(src, href) {
   const [base, fragment] = href.split("#");
@@ -54,7 +54,7 @@ function drawMissing() {
     (!force || force === status) && (actLabel(src) + " " + id + " " + targetInfo(src,href)[1]).toLowerCase().includes(term));
   show(filtered, findingLimit, "missing", "findingCount", "moreMissing", ([src,id,href]) => {
     const [path, label] = targetInfo(src,href);
-    return row([actLink(src), id || "(body)", actLink(path,label)]);
+    return row([actLink(src), id || "(säädösteksti)", actLink(path,label)]);
   });
 }
 el("year").onchange = loadYear;
@@ -65,6 +65,6 @@ el("moreMissing").onclick = () => { findingLimit += pageSize; drawMissing(); };
 read("years").then(years => {
   for (const year of years) el("year").add(new Option(year, year));
   return loadYear();
-}).catch(() => { el("actCount").textContent = "The catalogue could not load. Reload to retry."; });
+}).catch(() => { el("actCount").textContent = "Säädösten lataaminen epäonnistui. Päivitä sivu."; });
 read("missing").then(data => { missing = data; drawMissing(); })
-  .catch(() => { el("findingCount").textContent = "The findings could not load. Reload to retry."; });
+  .catch(() => { el("findingCount").textContent = "Tulosten lataaminen epäonnistui. Päivitä sivu."; });
