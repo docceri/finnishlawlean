@@ -58,3 +58,4 @@ import FinnishLaw.Generated.Batch056
 import FinnishLaw.Generated.Batch057
 import FinnishLaw.Generated.Batch058
 import FinnishLaw.Generated.Batch059
+import FinnishLaw.Generated.Batch060
